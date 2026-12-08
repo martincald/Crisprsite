@@ -26,7 +26,7 @@ const READY_SECONDS = 1.6;
 const DYING_SECONDS = 1.2;
 const HIT_DISTANCE = 0.6;
 /** Seconds a tick waits in the house before it comes out, at round start and after being eaten. */
-const FIRST_WAIT: Record<DnaColor, number> = { cyan: 0, magenta: 1.5, amber: 4, lime: 7 };
+const FIRST_WAIT: Record<DnaColor, number> = { cyan: 0, magenta: 3, amber: 6, lime: 9 };
 const RESPAWN_WAIT: Record<DnaColor, number> = { cyan: 3, magenta: 3, amber: 3, lime: 1 };
 const PATROL = [
   { x: 1, y: 1 },
@@ -358,7 +358,7 @@ export function step(g: Game, dt: number) {
         k.wait = RESPAWN_WAIT[k.color];
       }
     });
-    if (k.mode === 'house') k.dir = null;
+    if ((k.mode as TickMode) === 'house') k.dir = null; // may have changed on arrival
   }
 
   collide(g);
