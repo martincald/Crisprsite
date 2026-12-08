@@ -323,7 +323,6 @@
   height: 10px;
   background: #4a5163;
   border-radius: 5px;
-  transform-origin: left center;
 }
 
 .bar--hi .bar__fill {

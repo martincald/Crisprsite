@@ -149,3 +149,26 @@ describe('ticks', () => {
     }
   });
 });
+
+describe('eaten ticks', () => {
+  it('always make it back to the house', () => {
+    const starts = [
+      [1, 1], [17, 1], [1, 11], [17, 11], [9, 3], [4, 7], [14, 7], [8, 9], [1, 5], [17, 9],
+    ];
+    for (const color of ['cyan', 'magenta', 'amber', 'lime'] as const) {
+      for (const [x, y] of starts) {
+        const g = newGame(() => 0.3);
+        play(g);
+        parkTicks(g);
+        Object.assign(g.cow, { tx: 1, ty: 3 });
+        const k = g.ticks.find((t) => t.color === color)!;
+        Object.assign(k, { mode: 'returning', tx: x, ty: y, dir: null, t: 0, editedFor: 0 });
+        for (let i = 0; i < 6 * 120 && k.mode === 'returning'; i++) {
+          step(g, DT);
+          g.phase = 'playing';
+        }
+        expect(`${color} from ${x},${y}: ${k.mode}`).toBe(`${color} from ${x},${y}: house`);
+      }
+    }
+  });
+});

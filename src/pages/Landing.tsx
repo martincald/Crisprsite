@@ -146,7 +146,7 @@ export default function Landing() {
                   <span>{l.value}</span>
                 </div>
                 <div className="bar__track" aria-hidden="true">
-                  <div className="bar__fill" style={{ transform: `scaleX(${l.pct / 100})` }} />
+                  <div className="bar__fill" style={{ width: `${l.pct}%` }} />
                 </div>
               </div>
             ))}
