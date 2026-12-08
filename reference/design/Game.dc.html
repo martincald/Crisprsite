@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moo-Man game screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0D12;-webkit-font-smoothing:antialiased}
+a{color:#7BD88F}a:hover{color:#A6EBB6}
+.press{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 150ms ease}
+.press:active{transform:scale(0.97)}
+@media (hover:hover) and (pointer:fine){.icon-btn:hover{background:#232836 !important}.edit-row:hover{background:#1A1E27 !important}.nav-link:hover{color:#EDEEF2 !important}}
+:focus-visible{outline:2px solid #7BD88F;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.press:active{transform:none}}
+</style>
+</helmet>
+<div style="width:1280px;height:820px;box-sizing:border-box;padding:32px 40px;background:#0B0D12;color:#EDEEF2;font-family:Geist, system-ui, sans-serif;display:flex;gap:40px">
+
+<div style="width:712px;flex:none;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<a class="nav-link" href="Main.dc.html" style="display:flex;align-items:center;gap:6px;color:#9BA1AE;text-decoration:none;font-size:14px;padding:12px 0"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6 L9 12 L15 18"></path></svg>Back to findings</a>
+<div style="font-family:'Press Start 2P', monospace;font-size:18px;color:#7BD88F">MOO-MAN</div>
+<div style="display:flex;gap:8px">
+<button class="press icon-btn" aria-label="Pause" style="width:44px;height:44px;border:0;border-radius:12px;background:#13161D;color:#EDEEF2;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,0.06)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8.5 5.5 V18.5 M15.5 5.5 V18.5"></path></svg></button>
+<button class="press icon-btn" aria-label="Mute sound" style="width:44px;height:44px;border:0;border-radius:12px;background:#13161D;color:#EDEEF2;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,0.06)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5 H7.5 L12.5 5.5 V18.5 L7.5 14.5 H4 Z"></path><path d="M16 9.5 C17.5 11, 17.5 13, 16 14.5 M18.8 7 C21.6 10, 21.6 14, 18.8 17"></path></svg></button>
+</div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#9BA1AE">
+<div>SCORE<div style="font-family:'Press Start 2P', monospace;font-size:16px;letter-spacing:0;color:#EDEEF2;margin-top:8px;font-variant-numeric:tabular-nums">004250</div></div>
+<div style="text-align:center">PASTURE<div style="font-family:'Press Start 2P', monospace;font-size:16px;letter-spacing:0;color:#EDEEF2;margin-top:8px">1</div></div>
+<div style="text-align:right">HERD
+<div style="display:flex;gap:4px;margin-top:4px;justify-content:flex-end">
+<sc-for list="{{lives}}" as="l" hint-placeholder-count="3"><dc-import name="Cow" size="26" detail="simple" hint-size="26px,26px"></dc-import></sc-for>
+</div></div>
+</div>
+
+<div style="padding:12px;background:#07090D;border-radius:18px;box-shadow:0 0 0 1px rgba(255,255,255,0.06),0 24px 48px -24px rgba(0,0,0,0.8)">
+<div style="position:relative;width:684px;height:468px;display:grid;grid-template-columns:repeat(19, 36px);grid-auto-rows:36px">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="247">
+<div style="width:36px;height:36px;display:flex;align-items:center;justify-content:center">
+<sc-if value="{{c.wall}}" hint-placeholder-val="{{false}}"><div style="width:36px;height:36px;background:#1F2A5C"></div></sc-if>
+<sc-if value="{{c.dot}}" hint-placeholder-val="{{false}}"><div style="width:6px;height:6px;border-radius:50%;background:#E9D8A6"></div></sc-if>
+<sc-if value="{{c.pellet}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><g fill="none" stroke="{{c.color}}" stroke-width="2.4" stroke-linecap="round"><path d="M7 2 C17 7, 7 17, 17 22"></path><path d="M17 2 C7 7, 17 17, 7 22"></path><path d="M9 6 H15 M9 18 H15"></path></g></svg></sc-if>
+</div>
+</sc-for>
+<div style="position:absolute;left:282px;top:390px;width:48px;height:48px">
+<dc-import name="Cow" size="48" edit="{{cowEdit}}" hint-size="48px,48px"></dc-import>
+</div>
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="4">
+<div style="position:absolute;left:{{t.left}}px;top:{{t.top}}px;width:34px;height:34px">
+<dc-import name="Tick" size="34" color="{{t.color}}" edited="{{t.edited}}" hint-size="34px,34px"></dc-import>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#9BA1AE">
+<span>Arrow keys or WASD to move · Swipe on phone</span>
+<span style="font-variant-numeric:tabular-nums">Grass 10 · DNA 50 · Edited tick 200</span>
+</div>
+</div>
+
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#7BD88F">CRISPR TOOLKIT</div>
+<h2 style="font-size:26px;line-height:1.15;letter-spacing:-0.02em;font-weight:600;margin:0">Each DNA strand edits one gene</h2>
+<p style="margin:0 0 6px;font-size:14px;line-height:1.55;color:#9BA1AE">Eat a strand and only the tick with the same color turns harmless. That's the point of CRISPR: a guide finds one exact target.</p>
+<sc-for list="{{edits}}" as="e" hint-placeholder-count="4">
+<button class="press edit-row" onClick="{{e.pick}}" aria-pressed="{{e.pressed}}" style="display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:8px 14px 8px 10px;border:0;border-radius:14px;background:{{e.bg}};box-shadow:{{e.ring}};color:#EDEEF2;font-family:Geist, system-ui, sans-serif;text-align:left;cursor:pointer">
+<span style="width:40px;height:40px;border-radius:10px;background:{{e.tint}};display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="{{e.color}}" stroke-width="2.4" stroke-linecap="round"><path d="M7 2 C17 7, 7 17, 17 22"></path><path d="M17 2 C7 7, 17 17, 7 22"></path><path d="M9 6 H15 M9 18 H15"></path></g></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;line-height:1.35"><span style="font-weight:500;font-size:15px">{{e.name}}</span><span style="font-size:13px;color:#9BA1AE">{{e.kind}}</span></span>
+<dc-import name="Tick" size="30" color="{{e.id}}" hint-size="30px,30px"></dc-import>
+</button>
+</sc-for>
+<div style="margin-top:4px;background:#13161D;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)">
+<div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#9BA1AE"><span style="width:8px;height:8px;border-radius:50%;background:{{sel.color}}"></span>FACT UNLOCKED</div>
+<div style="font-size:15px;line-height:1.55">{{sel.fact}}</div>
+<div style="font-family:'Geist Mono', monospace;font-size:12px;color:#8A91A0">{{sel.source}}</div>
+<div style="background:rgba(248,113,113,0.08);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;color:#F3C4C4"><span style="font-weight:500;color:#FCA5A5">Off-target effect.</span> {{sel.side}}</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ROWS = [
+      '###################',
+      '#o.......#.......o#',
+      '#.##.###.#.###.##.#',
+      '#.................#',
+      '#.##.#.#####.#.##.#',
+      '#....#...#...#....#',
+      '####.###_#_###.####',
+      '____.#__GGG__#.____',
+      '####.#_#####_#.####',
+      '#........#........#',
+      '#o##.###.#.###.##o#',
+      '#.......C.........#',
+      '###################'
+    ];
+    const C = { cyan: '#22D3EE', magenta: '#F472B6', amber: '#FBBF24', lime: '#A3E635' };
+    const TINT = { cyan: 'rgba(34,211,238,0.12)', magenta: 'rgba(244,114,182,0.12)', amber: 'rgba(251,191,36,0.12)', lime: 'rgba(163,230,53,0.12)' };
+    const PEL = { '1,1': 'cyan', '1,17': 'magenta', '10,1': 'amber', '10,17': 'lime' };
+    const cells = [];
+    ROWS.forEach((r, y) => r.split('').forEach((ch, x) => {
+      cells.push({ wall: ch === '#', dot: ch === '.', pellet: ch === 'o', color: ch === 'o' ? C[PEL[y + ',' + x]] : '' });
+    }));
+    const EDITS = [
+      { id: 'cyan', name: 'Babesia blocker', kind: 'Tick edit · vs BABS',
+        fact: 'In a lab study, changing gene activity inside cattle ticks changed whether the parasite Babesia bovis showed up in their offspring.',
+        source: 'Hussein et al., 2019 (RNA interference, lab only)',
+        side: 'Edited ticks could change wild tick populations in ways nobody can predict.' },
+      { id: 'magenta', name: 'Anaplasma blocker', kind: 'Tick edit · vs ANA',
+        fact: 'Babesiosis and anaplasmosis together are called tick fever. In southern Rio Grande do Sul records, 44% of cattle that got sick died.',
+        source: 'Oliveira et al., 2017 (one region, 1978 to 2014)',
+        side: 'Only stops one pathogen. Other tick-borne diseases still get through.' },
+      { id: 'amber', name: 'Resistance gene', kind: 'Cow edit · vs RESI',
+        fact: 'By 2024, ticks in Brazil resisted 6 of the 7 acaricide classes sold there, so chemical treatments keep failing.',
+        source: 'Klafke et al., 2024',
+        side: 'Like sickle cell, one change can bring new problems. Moo-Man moves slower for 5 seconds.' },
+      { id: 'lime', name: 'Germline edit', kind: 'Cow edit, passed to calves · vs BACK',
+        fact: 'The US started fighting cattle ticks in 1906 and still keeps a quarantine zone on the Texas border. Ticks keep coming back.',
+        source: 'USDA APHIS, n.d.',
+        side: 'Every calf inherits the edit, so any mistake gets inherited too.' }
+    ];
+    const selId = this.state.sel || 'cyan';
+    const edits = EDITS.map((e) => ({
+      ...e,
+      color: C[e.id],
+      tint: TINT[e.id],
+      pressed: e.id === selId ? 'true' : 'false',
+      bg: e.id === selId ? '#1A1E27' : '#13161D',
+      ring: e.id === selId ? 'inset 0 0 0 1.5px ' + C[e.id] : '0 0 0 1px rgba(255,255,255,0.06)',
+      pick: () => this.setState({ sel: e.id })
+    }));
+    const sel = edits.find((e) => e.id === selId);
+    const TICKS = [
+      { color: 'cyan', r: 3, c: 12 },
+      { color: 'magenta', r: 7, c: 8 },
+      { color: 'amber', r: 7, c: 10 },
+      { color: 'lime', r: 9, c: 3 }
+    ];
+    const ticks = TICKS.map((t) => ({ color: t.color, left: t.c * 36 + 1, top: t.r * 36 + 1, edited: t.color === selId }));
+    return { cells, edits, sel, ticks, cowEdit: selId, lives: [1, 2, 3] };
+  }
+}
+</script>
+</body>
+</html>

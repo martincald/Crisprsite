@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moo-Man character sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0D12;-webkit-font-smoothing:antialiased}
+.press{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 150ms ease}
+.press:active{transform:scale(0.97)}
+@media (hover:hover) and (pointer:fine){.press:hover{background:#232836 !important}}
+:focus-visible{outline:2px solid #7BD88F;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.press:active{transform:none}}
+</style>
+</helmet>
+<div style="width:1280px;height:1100px;box-sizing:border-box;padding:56px;background:#0B0D12;color:#EDEEF2;font-family:Geist, system-ui, sans-serif;display:flex;flex-direction:column;gap:40px">
+
+<header style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px">
+<div>
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#9BA1AE">CHARACTER SHEET</div>
+<h1 style="margin:8px 0 12px;font-size:48px;line-height:1.05;letter-spacing:-0.03em;font-weight:600">Moo-Man</h1>
+<p style="margin:0;max-width:60ch;font-size:16px;line-height:1.6;color:#9BA1AE">A Holstein built on one circle. The snout, chin and nostril are drawn from the jaw angle, so they stay attached to the mouth through every frame of the chomp.</p>
+</div>
+<button class="press" onClick="{{toggle}}" aria-pressed="{{playing}}" style="height:44px;padding:0 18px;border:0;border-radius:10px;background:#1A1E27;color:#EDEEF2;font-family:Geist, system-ui, sans-serif;font-size:15px;font-weight:500;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,0.08)">{{playLabel}}</button>
+</header>
+
+<div style="display:flex;gap:32px;flex:1;min-height:0">
+
+<div style="width:560px;flex:none;border-radius:24px;background:#13161D;box-shadow:0 0 0 1px rgba(255,255,255,0.06),0 20px 40px -20px rgba(0,0,0,0.7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px">
+<div style="display:flex;align-items:center;gap:20px">
+<dc-import name="Cow" size="300" mouth="{{heroMouth}}" hint-size="300px,300px"></dc-import>
+<div style="width:8px;height:8px;border-radius:50%;background:#E9D8A6"></div>
+<div style="width:8px;height:8px;border-radius:50%;background:#E9D8A6"></div>
+<div style="width:8px;height:8px;border-radius:50%;background:#E9D8A6"></div>
+<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><g fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round"><path d="M7 2 C17 7, 7 17, 17 22"></path><path d="M17 2 C7 7, 17 17, 7 22"></path><path d="M9 6 H15 M9 18 H15"></path></g></svg>
+</div>
+<div style="text-align:center">
+<div style="font-family:'Geist Mono', monospace;font-size:13px;color:#EDEEF2;font-variant-numeric:tabular-nums">chomp · 4 frames · 70 ms each</div>
+<div style="margin-top:6px;font-size:14px;color:#9BA1AE">Plays only while moving. Stops with the mouth open.</div>
+</div>
+</div>
+
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:28px">
+
+<section>
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#9BA1AE;margin-bottom:12px">CHOMP CYCLE</div>
+<div style="display:flex;gap:24px">
+<sc-for list="{{frames}}" as="f" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+<dc-import name="Cow" size="104" mouth="{{f.mouth}}" hint-size="104px,104px"></dc-import>
+<span style="font-family:'Geist Mono', monospace;font-size:12px;color:#9BA1AE">{{f.label}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section>
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#9BA1AE;margin-bottom:12px">DIRECTIONS</div>
+<div style="display:flex;gap:28px">
+<sc-for list="{{dirs}}" as="d" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+<dc-import name="Cow" size="88" dir="{{d.dir}}" hint-size="88px,88px"></dc-import>
+<span style="font-family:'Geist Mono', monospace;font-size:12px;color:#9BA1AE">{{d.dir}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section>
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#9BA1AE;margin-bottom:12px">CRISPR EDIT STATES · PATCHES TAKE THE DNA COLOR</div>
+<div style="display:flex;gap:28px">
+<sc-for list="{{edits}}" as="e" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+<dc-import name="Cow" size="88" edit="{{e.edit}}" hint-size="88px,88px"></dc-import>
+<span style="display:flex;align-items:center;gap:6px;font-family:'Geist Mono', monospace;font-size:12px;color:#9BA1AE"><span style="width:8px;height:8px;border-radius:50%;background:{{e.color}}"></span>{{e.label}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section>
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#9BA1AE;margin-bottom:12px">HIT BY A TICK · SMALL SIZES</div>
+<div style="display:flex;gap:28px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+<dc-import name="Cow" size="88" mood="hurt" hint-size="88px,88px"></dc-import>
+<span style="font-family:'Geist Mono', monospace;font-size:12px;color:#9BA1AE">hit</span>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+<dc-import name="Cow" size="48" hint-size="48px,48px"></dc-import>
+<span style="font-family:'Geist Mono', monospace;font-size:12px;color:#9BA1AE">48 px</span>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+<dc-import name="Cow" size="32" detail="simple" hint-size="32px,32px"></dc-import>
+<span style="font-family:'Geist Mono', monospace;font-size:12px;color:#9BA1AE">32 px</span>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+<dc-import name="Cow" size="24" detail="simple" hint-size="24px,24px"></dc-import>
+<span style="font-family:'Geist Mono', monospace;font-size:12px;color:#9BA1AE">24 px</span>
+</div>
+<p style="margin:0 0 4px;font-size:13px;line-height:1.5;color:#9BA1AE;max-width:22ch">Under 40 px the tail, chin and shading drop out.</p>
+</div>
+</section>
+
+<section>
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#9BA1AE;margin-bottom:12px">PALETTE</div>
+<div style="display:flex;gap:16px">
+<sc-for list="{{swatches}}" as="s" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="width:32px;height:32px;border-radius:8px;background:{{s.hex}};box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08)"></span>
+<span style="display:flex;flex-direction:column;font-size:13px;line-height:1.3"><span>{{s.label}}</span><span style="font-family:'Geist Mono', monospace;font-size:11px;color:#9BA1AE">{{s.hex}}</span></span>
+</div>
+</sc-for>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.setState({ playing: !reduce, f: 0 });
+    this._timer = setInterval(() => {
+      if (this.state.playing) this.setState({ f: ((this.state.f || 0) + 1) % 4 });
+    }, 70);
+  }
+  componentWillUnmount() {
+    clearInterval(this._timer);
+  }
+  renderVals() {
+    const cycle = ['open', 'half', 'closed', 'half'];
+    const playing = this.state.playing !== false;
+    return {
+      heroMouth: playing ? cycle[this.state.f || 0] : 'open',
+      playing: playing ? 'true' : 'false',
+      playLabel: playing ? 'Pause chomp' : 'Play chomp',
+      toggle: () => this.setState({ playing: !playing, f: 0 }),
+      frames: [
+        { mouth: 'open', label: 'open · 64°' },
+        { mouth: 'half', label: 'half · 32°' },
+        { mouth: 'closed', label: 'closed · 4°' }
+      ],
+      dirs: [{ dir: 'right' }, { dir: 'left' }, { dir: 'up' }, { dir: 'down' }],
+      edits: [
+        { edit: 'cyan', color: '#22D3EE', label: 'Babesia' },
+        { edit: 'magenta', color: '#F472B6', label: 'Anaplasma' },
+        { edit: 'amber', color: '#FBBF24', label: 'Resistance' },
+        { edit: 'lime', color: '#A3E635', label: 'Germline' }
+      ],
+      swatches: [
+        { label: 'Hide', hex: '#FBF6EC' },
+        { label: 'Patch', hex: '#24242B' },
+        { label: 'Snout', hex: '#F29BB0' },
+        { label: 'Horn', hex: '#EFE3C8' },
+        { label: 'Grass', hex: '#E9D8A6' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moo-Man round clear and quiz</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0D12;-webkit-font-smoothing:antialiased}
+a{color:#7BD88F}a:hover{color:#A6EBB6}
+.press{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 150ms ease}
+.press:active{transform:scale(0.97)}
+@media (hover:hover) and (pointer:fine){.btn-primary:hover{background:#98E4AB !important}.option:hover{background:#1A1E27 !important}.nav-link:hover{color:#EDEEF2 !important}}
+:focus-visible{outline:2px solid #7BD88F;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.press:active{transform:none}}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;box-sizing:border-box;padding:48px 64px;background:#0B0D12;color:#EDEEF2;font-family:Geist, system-ui, sans-serif;display:flex;flex-direction:column;gap:36px">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px">
+<div style="display:flex;align-items:center;gap:20px">
+<dc-import name="Cow" size="96" edit="amber" hint-size="96px,96px"></dc-import>
+<div>
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#9BA1AE">PASTURE 1</div>
+<div style="font-family:'Press Start 2P', monospace;font-size:30px;color:#7BD88F;margin-top:14px">ROUND CLEAR</div>
+</div>
+</div>
+<div style="display:flex;gap:10px">
+<div style="background:#13161D;border-radius:16px;padding:14px 20px;min-width:112px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)"><div style="font-size:13px;color:#9BA1AE">Score</div><div style="font-size:24px;letter-spacing:-0.02em;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums">4,250</div></div>
+<div style="background:#13161D;border-radius:16px;padding:14px 20px;min-width:112px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)"><div style="font-size:13px;color:#9BA1AE">Ticks edited</div><div style="font-size:24px;letter-spacing:-0.02em;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums">3 of 4</div></div>
+<div style="background:#13161D;border-radius:16px;padding:14px 20px;min-width:112px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)"><div style="font-size:13px;color:#9BA1AE">Cows left</div><div style="font-size:24px;letter-spacing:-0.02em;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums">2</div></div>
+</div>
+</div>
+
+<div style="display:flex;gap:24px;flex:1;min-height:0">
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px">
+<h2 style="font-size:22px;letter-spacing:-0.02em;font-weight:600;margin:0 0 6px">Facts you unlocked</h2>
+<div style="display:flex;gap:14px;align-items:flex-start;background:#13161D;border-radius:16px;padding:16px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)">
+<span style="width:36px;height:36px;border-radius:10px;background:rgba(34,211,238,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round"><path d="M7 2 C17 7, 7 17, 17 22"></path><path d="M17 2 C7 7, 17 17, 7 22"></path><path d="M9 6 H15 M9 18 H15"></path></g></svg></span>
+<div style="font-size:14px;line-height:1.55;color:#C5C9D3"><span style="font-weight:500;color:#EDEEF2">Babesia blocker.</span> Editing tick genes might stop <i>Babesia bovis</i> reaching tick offspring, but this was only tested in a lab.</div>
+</div>
+<div style="display:flex;gap:14px;align-items:flex-start;background:#13161D;border-radius:16px;padding:16px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)">
+<span style="width:36px;height:36px;border-radius:10px;background:rgba(244,114,182,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="#F472B6" stroke-width="2.4" stroke-linecap="round"><path d="M7 2 C17 7, 7 17, 17 22"></path><path d="M17 2 C7 7, 17 17, 7 22"></path><path d="M9 6 H15 M9 18 H15"></path></g></svg></span>
+<div style="font-size:14px;line-height:1.55;color:#C5C9D3"><span style="font-weight:500;color:#EDEEF2">Anaplasma blocker.</span> In one region of Brazil, 44% of cattle that caught tick fever died.</div>
+</div>
+<div style="display:flex;gap:14px;align-items:flex-start;background:#13161D;border-radius:16px;padding:16px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)">
+<span style="width:36px;height:36px;border-radius:10px;background:rgba(251,191,36,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round"><path d="M7 2 C17 7, 7 17, 17 22"></path><path d="M17 2 C7 7, 17 17, 7 22"></path><path d="M9 6 H15 M9 18 H15"></path></g></svg></span>
+<div style="font-size:14px;line-height:1.55;color:#C5C9D3"><span style="font-weight:500;color:#EDEEF2">Resistance gene.</span> A cow edit could help where acaricides fail, but one gene change can cause side effects, like sickle cell.</div>
+</div>
+<div style="display:flex;gap:14px;align-items:center;border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08);color:#9BA1AE;font-size:14px">
+<span style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="#8A91A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11 V8 C8 5.5, 10 4, 12 4 C14 4, 16 5.5, 16 8 V11"></path></svg></span>
+Germline edit is still locked. Catch the green strand next round.
+</div>
+</div>
+
+<div style="flex:1 1 0;min-width:0;background:#13161D;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)">
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#FBBF24">BONUS QUESTION · +500</div>
+<h2 style="font-size:22px;line-height:1.3;letter-spacing:-0.02em;font-weight:600;margin:0 0 6px">By 2024, how many of the 7 acaricide classes sold in Brazil did cattle ticks resist?</h2>
+<sc-for list="{{options}}" as="o" hint-placeholder-count="3">
+<button class="press option" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="min-height:52px;padding:12px 16px;border:0;border-radius:14px;background:#0F1218;box-shadow:{{o.ring}};color:#EDEEF2;font-family:Geist, system-ui, sans-serif;font-size:16px;font-weight:500;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums">{{o.label}}</button>
+</sc-for>
+<div aria-live="polite" style="min-height:44px">
+<sc-if value="{{showRight}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:14px;line-height:1.55;color:#A6EBB6">Correct. Ticks resisted 6 of 7 classes (Klafke et al., 2024). That's why farmers need new options.</p></sc-if>
+<sc-if value="{{showWrong}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:14px;line-height:1.55;color:#FCA5A5">Not quite. It's worse than that: ticks resisted 6 of the 7 classes.</p></sc-if>
+</div>
+</div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<a class="nav-link" href="Main.dc.html" style="color:#9BA1AE;text-decoration:none;font-weight:500;padding:12px 0">Read the full findings</a>
+<a class="press btn-primary" href="Game.dc.html" style="background:#7BD88F;color:#08130B;text-decoration:none;font-weight:500;padding:13px 24px;border-radius:12px">Next pasture</a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const OPTS = [
+      { id: 'a', label: '2 of 7' },
+      { id: 'b', label: '4 of 7' },
+      { id: 'c', label: '6 of 7', right: true }
+    ];
+    const picked = this.state.picked;
+    const options = OPTS.map((o) => ({
+      ...o,
+      pressed: picked === o.id ? 'true' : 'false',
+      ring: picked === o.id ? ('inset 0 0 0 1.5px ' + (o.right ? '#7BD88F' : '#F87171')) : 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+      pick: () => this.setState({ picked: o.id })
+    }));
+    const p = OPTS.find((o) => o.id === picked);
+    return { options, showRight: !!(p && p.right), showWrong: !!(p && !p.right) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tick Fever workshop landing page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0D12;-webkit-font-smoothing:antialiased}
+a{color:#7BD88F}a:hover{color:#A6EBB6}
+.press{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 150ms ease,color 150ms ease}
+.press:active{transform:scale(0.97)}
+@media (hover:hover) and (pointer:fine){.btn-primary:hover{background:#98E4AB !important}.btn-ghost:hover{background:rgba(255,255,255,0.08) !important}.nav-link:hover{color:#EDEEF2 !important}}
+:focus-visible{outline:2px solid #7BD88F;outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.press:active{transform:none}}
+</style>
+</helmet>
+<div style="background:#0B0D12;color:#EDEEF2;font-family:Geist, system-ui, sans-serif;font-size:17px;line-height:1.6">
+
+<nav style="position:sticky;top:0;z-index:10;background:rgba(11,13,18,0.72);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,0.06)">
+<div style="max-width:1120px;margin:0 auto;padding:12px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+<a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#EDEEF2;font-weight:600;letter-spacing:-0.01em">
+<dc-import name="Cow" size="30" detail="simple" hint-size="30px,30px"></dc-import>
+Tick Fever
+</a>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:15px">
+<a class="nav-link" href="#problem" style="color:#9BA1AE;text-decoration:none;padding:10px 12px">Problem</a>
+<a class="nav-link" href="#paths" style="color:#9BA1AE;text-decoration:none;padding:10px 12px">CRISPR</a>
+<a class="nav-link" href="#ethics" style="color:#9BA1AE;text-decoration:none;padding:10px 12px">Ethics</a>
+<a class="nav-link" href="#verdict" style="color:#9BA1AE;text-decoration:none;padding:10px 12px">Verdict</a>
+<a class="press btn-primary" href="Game.dc.html" style="margin-left:8px;background:#7BD88F;color:#08130B;text-decoration:none;font-weight:500;padding:10px 16px;border-radius:10px">Play Moo-Man</a>
+</div>
+</div>
+</nav>
+
+<div style="max-width:1120px;margin:0 auto;padding:0 32px">
+
+<section id="top" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding:96px 0 88px">
+<div style="flex:1 1 480px;min-width:0">
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#9BA1AE">AVENUES SÃO PAULO · RESEARCH WORKSHOP</div>
+<h1 style="font-size:60px;line-height:1.04;letter-spacing:-0.035em;font-weight:600;margin:18px 0 22px">Can CRISPR stop tick fever from draining Brazil's cattle industry?</h1>
+<p style="margin:0 0 32px;color:#9BA1AE;font-size:19px;max-width:52ch">Ticks cost Brazilian cattle farmers about $3.24 billion a year. We looked at two ways gene editing could fight back, what could go wrong, and whether it's worth it. Then we turned it into a game.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="press btn-primary" href="Game.dc.html" style="background:#7BD88F;color:#08130B;text-decoration:none;font-weight:500;padding:13px 22px;border-radius:12px">Play Moo-Man</a>
+<a class="press btn-ghost" href="#problem" style="background:rgba(255,255,255,0.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08);color:#EDEEF2;text-decoration:none;font-weight:500;padding:13px 22px;border-radius:12px">Read the findings</a>
+</div>
+</div>
+<div style="flex:1 1 400px;min-width:0;background:#13161D;border-radius:24px;padding:28px;box-shadow:0 0 0 1px rgba(255,255,255,0.06),0 24px 48px -24px rgba(0,0,0,0.8);display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;justify-content:space-between;align-items:center;font-family:'Geist Mono', monospace;font-size:12px;color:#9BA1AE;font-variant-numeric:tabular-nums"><span>SCORE 004250</span><span style="font-family:'Press Start 2P', monospace;font-size:12px;color:#7BD88F">MOO-MAN</span></div>
+<div style="background:#0B0D12;border-radius:16px;padding:28px 20px;display:flex;align-items:center;justify-content:space-between;gap:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.04)">
+<dc-import name="Cow" size="120" hint-size="120px,120px"></dc-import>
+<span style="width:7px;height:7px;border-radius:50%;background:#E9D8A6"></span>
+<span style="width:7px;height:7px;border-radius:50%;background:#E9D8A6"></span>
+<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><g fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round"><path d="M7 2 C17 7, 7 17, 17 22"></path><path d="M17 2 C7 7, 17 17, 7 22"></path><path d="M9 6 H15 M9 18 H15"></path></g></svg>
+<dc-import name="Tick" size="52" color="cyan" hint-size="52px,52px"></dc-import>
+<dc-import name="Tick" size="52" color="magenta" hint-size="52px,52px"></dc-import>
+</div>
+<p style="margin:0;color:#9BA1AE;font-size:15px">You're the cow. Ticks are the ghosts. Each DNA strand is a CRISPR edit that only works on the tick with the same color.</p>
+</div>
+</section>
+
+<section aria-label="Key numbers" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px;padding-bottom:120px">
+<div style="background:#13161D;border-radius:18px;padding:24px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)">
+<div style="font-size:40px;line-height:1.1;letter-spacing:-0.03em;font-weight:600;font-variant-numeric:tabular-nums">$3.24B</div>
+<div style="margin:10px 0 14px;color:#C5C9D3;font-size:15px;line-height:1.5">lost by Brazil's cattle industry to ticks every year</div>
+<div style="font-family:'Geist Mono', monospace;font-size:12px;color:#8A91A0">Grisi et al., 2014</div>
+</div>
+<div style="background:#13161D;border-radius:18px;padding:24px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)">
+<div style="font-size:40px;line-height:1.1;letter-spacing:-0.03em;font-weight:600;font-variant-numeric:tabular-nums">~80%</div>
+<div style="margin:10px 0 14px;color:#C5C9D3;font-size:15px;line-height:1.5">of cattle worldwide are affected by ticks</div>
+<div style="font-family:'Geist Mono', monospace;font-size:12px;color:#8A91A0">Narladkar, 2018</div>
+</div>
+<div style="background:#13161D;border-radius:18px;padding:24px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)">
+<div style="font-size:40px;line-height:1.1;letter-spacing:-0.03em;font-weight:600;font-variant-numeric:tabular-nums">44%</div>
+<div style="margin:10px 0 14px;color:#C5C9D3;font-size:15px;line-height:1.5">of sick cattle died in tick fever outbreaks in southern Rio Grande do Sul</div>
+<div style="font-family:'Geist Mono', monospace;font-size:12px;color:#8A91A0">Oliveira et al., 2017</div>
+</div>
+<div style="background:#13161D;border-radius:18px;padding:24px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)">
+<div style="font-size:40px;line-height:1.1;letter-spacing:-0.03em;font-weight:600;font-variant-numeric:tabular-nums">6 of 7</div>
+<div style="margin:10px 0 14px;color:#C5C9D3;font-size:15px;line-height:1.5">acaricide classes sold in Brazil that ticks now resist</div>
+<div style="font-family:'Geist Mono', monospace;font-size:12px;color:#8A91A0">Klafke et al., 2024</div>
+</div>
+</section>
+
+<section id="problem" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-bottom:120px">
+<div style="flex:1 1 460px;min-width:0">
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#7BD88F">01 · THE PROBLEM</div>
+<h2 style="font-size:40px;line-height:1.1;letter-spacing:-0.025em;font-weight:600;margin:14px 0 20px">Meet <i>Rhipicephalus microplus</i>, the cattle tick</h2>
+<p style="margin:0 0 16px;color:#9BA1AE;max-width:62ch">This tick spreads the parasites behind babesiosis and anaplasmosis, known in Brazil as <i>tristeza parasitária bovina</i>, or tick fever. Even without disease, ticks drink blood, damage skin, and cut weight and milk production (García et al., 2019).</p>
+<p style="margin:0;color:#9BA1AE;max-width:62ch">Vector-borne diseases hit tropical and subtropical regions hardest, which is where most of the world's cattle live: Brazil, India, Ethiopia and Pakistan.</p>
+</div>
+<figure style="flex:1 1 420px;min-width:0;margin:0;background:#13161D;border-radius:24px;padding:28px;box-shadow:0 0 0 1px rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:20px">
+<figcaption style="font-weight:500;font-size:15px">Yearly losses in Brazil from vector-borne problems, USD</figcaption>
+<div>
+<div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;color:#C5C9D3;font-variant-numeric:tabular-nums"><span>Gastrointestinal nematodes</span><span>$7.11B</span></div>
+<div style="height:10px;background:rgba(255,255,255,0.06);border-radius:5px"><div style="width:100%;height:10px;background:#4A5163;border-radius:5px"></div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;font-weight:500;color:#7BD88F;font-variant-numeric:tabular-nums"><span>Ticks</span><span>$3.24B</span></div>
+<div style="height:10px;background:rgba(255,255,255,0.06);border-radius:5px"><div style="width:46%;height:10px;background:#7BD88F;border-radius:5px"></div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;color:#C5C9D3;font-variant-numeric:tabular-nums"><span>Horn flies</span><span>$2.56B</span></div>
+<div style="height:10px;background:rgba(255,255,255,0.06);border-radius:5px"><div style="width:36%;height:10px;background:#4A5163;border-radius:5px"></div></div>
+</div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#9BA1AE">At least $13.96B a year in total, about 7% of a roughly $200B industry (Grisi et al., 2014; Carvalho, 2025).</p>
+</figure>
+</section>
+
+<section id="paths" style="padding-bottom:120px">
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#7BD88F">02 · TWO WAYS TO USE CRISPR</div>
+<h2 style="font-size:40px;line-height:1.1;letter-spacing:-0.025em;font-weight:600;margin:14px 0 16px">Edit the cow, or edit the tick?</h2>
+<p style="margin:0 0 40px;color:#9BA1AE;max-width:62ch">CRISPR removes or replaces a specific gene, which changes what the cell builds from it. In the game, each colored DNA strand stands for a different edit.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:16px">
+<article style="background:#13161D;border-radius:24px;padding:32px;box-shadow:0 0 0 1px rgba(255,255,255,0.06);display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:14px">
+<span style="width:44px;height:44px;border-radius:12px;background:rgba(251,191,36,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"><path d="M7 2 C17 7, 7 17, 17 22"></path><path d="M17 2 C7 7, 17 17, 7 22"></path><path d="M9 6 H15 M9 18 H15"></path></g></svg></span>
+<div><div style="font-family:'Geist Mono', monospace;font-size:12px;color:#9BA1AE">PATH A</div><h3 style="font-size:24px;line-height:1.2;letter-spacing:-0.02em;font-weight:600;margin:0">Edit the cow</h3></div>
+</div>
+<dl style="margin:24px 0 28px;display:flex;flex-direction:column;gap:14px;font-size:16px">
+<div><dt style="font-weight:500">How</dt><dd style="margin:2px 0 0;color:#9BA1AE">A germline edit, passed down to every calf, that makes the cow's cells a bad home for tick-borne parasites.</dd></div>
+<div><dt style="font-weight:500">Why it might work</dt><dd style="margin:2px 0 0;color:#9BA1AE">In humans, the sickle cell mutation in the HBB gene gives resistance to malaria (Williams et al., 2005).</dd></div>
+<div><dt style="font-weight:500">The catch</dt><dd style="margin:2px 0 0;color:#9BA1AE">That same mutation lowers life expectancy by about 20 years. One switch can change a lot.</dd></div>
+</dl>
+<span style="margin-top:auto;align-self:flex-start;font-family:'Geist Mono', monospace;font-size:12px;color:#7BD88F;background:rgba(123,216,143,0.12);padding:6px 10px;border-radius:8px">Our call: worth researching</span>
+</article>
+<article style="background:#13161D;border-radius:24px;padding:32px;box-shadow:0 0 0 1px rgba(255,255,255,0.06);display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:14px">
+<span style="width:44px;height:44px;border-radius:12px;background:rgba(34,211,238,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round"><path d="M7 2 C17 7, 7 17, 17 22"></path><path d="M17 2 C7 7, 17 17, 7 22"></path><path d="M9 6 H15 M9 18 H15"></path></g></svg></span>
+<div><div style="font-family:'Geist Mono', monospace;font-size:12px;color:#9BA1AE">PATH B</div><h3 style="font-size:24px;line-height:1.2;letter-spacing:-0.02em;font-weight:600;margin:0">Edit the tick</h3></div>
+</div>
+<dl style="margin:24px 0 28px;display:flex;flex-direction:column;gap:14px;font-size:16px">
+<div><dt style="font-weight:500">How</dt><dd style="margin:2px 0 0;color:#9BA1AE">Change the tick's genes so it can't pass the parasite on.</dd></div>
+<div><dt style="font-weight:500">Why it might work</dt><dd style="margin:2px 0 0;color:#9BA1AE">Changing gene activity in cattle ticks affected whether <i>Babesia bovis</i> reached their offspring (Hussein et al., 2019).</dd></div>
+<div><dt style="font-weight:500">The catch</dt><dd style="margin:2px 0 0;color:#9BA1AE">That was RNA interference in a lab, for one parasite. Edited ticks could change wild populations far outside the farm.</dd></div>
+</dl>
+<span style="margin-top:auto;align-self:flex-start;font-family:'Geist Mono', monospace;font-size:12px;color:#FBBF24;background:rgba(251,191,36,0.12);padding:6px 10px;border-radius:8px">Our call: not yet</span>
+</article>
+</div>
+</section>
+
+<section style="padding-bottom:120px">
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#7BD88F">03 · WHAT FARMERS USE NOW</div>
+<h2 style="font-size:40px;line-height:1.1;letter-spacing:-0.025em;font-weight:600;margin:14px 0 36px">Why look for something new?</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:12px">
+<div style="background:#13161D;border-radius:18px;padding:24px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)"><h3 style="font-size:18px;letter-spacing:-0.01em;font-weight:600;margin:0 0 8px">Acaricides</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#9BA1AE">Chemicals that kill ticks on the cow. Ticks resist 6 of the 7 classes sold in Brazil (Klafke et al., 2024).</p></div>
+<div style="background:#13161D;border-radius:18px;padding:24px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)"><h3 style="font-size:18px;letter-spacing:-0.01em;font-weight:600;margin:0 0 8px">Gavac vaccine</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#9BA1AE">Vaccinated cattle carried fewer ticks in a Brazilian field trial, but only one farm was tested (Rodríguez et al., 1995).</p></div>
+<div style="background:#13161D;border-radius:18px;padding:24px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)"><h3 style="font-size:18px;letter-spacing:-0.01em;font-weight:600;margin:0 0 8px">The US lesson</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#9BA1AE">Eradication started in 1906, and a quarantine zone still runs along the Texas border (USDA APHIS, n.d.).</p></div>
+<div style="background:#13161D;border-radius:18px;padding:24px;box-shadow:0 0 0 1px rgba(255,255,255,0.06)"><h3 style="font-size:18px;letter-spacing:-0.01em;font-weight:600;margin:0 0 8px">Dung beetles</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#9BA1AE">Ivermectin in cattle dung hurt dung beetles and nutrient cycling in a Spanish trial (Verdú et al., 2018).</p></div>
+</div>
+</section>
+
+<section id="ethics" style="padding-bottom:120px">
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#7BD88F">04 · IS IT RIGHT?</div>
+<h2 style="font-size:40px;line-height:1.1;letter-spacing:-0.025em;font-weight:600;margin:14px 0 36px">Two ways to judge it</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:16px">
+<div style="border-radius:24px;padding:32px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08)"><h3 style="font-size:22px;letter-spacing:-0.02em;font-weight:600;margin:0 0 10px">Utilitarian</h3><p style="margin:0;color:#9BA1AE">Add up the good and the bad. Healthier cattle, more income for farmers, fewer chemicals and cheaper beef. But nobody knows the long-term effects of gene editing on the environment, so the math is hard to finish.</p></div>
+<div style="border-radius:24px;padding:32px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08)"><h3 style="font-size:22px;letter-spacing:-0.02em;font-weight:600;margin:0 0 10px">Deontological</h3><p style="margin:0;color:#9BA1AE">Focus on duties. Scientists owe farmers clear information about the real risks and a say in decisions that affect their land and income. Fairness matters too, since big producers and small farms may not get the same access.</p></div>
+</div>
+</section>
+
+<section id="verdict" style="margin-bottom:120px;background:#13161D;border-radius:28px;padding:56px;box-shadow:0 0 0 1px rgba(123,216,143,0.28),0 30px 60px -30px rgba(0,0,0,0.8)">
+<div style="font-family:'Geist Mono', monospace;font-size:12px;letter-spacing:0.06em;color:#7BD88F">OUR VERDICT</div>
+<h2 style="font-size:40px;line-height:1.12;letter-spacing:-0.025em;font-weight:600;margin:16px 0 16px;max-width:24ch">Research CRISPR to protect cattle: yes. Release gene-edited ticks: not yet.</h2>
+<p style="margin:0 0 32px;color:#9BA1AE;max-width:62ch">While we wait, farmers can test combined treatments with better herd and pasture management. That also gives future research a baseline to compare against (Klafke et al., 2024).</p>
+<a class="press btn-primary" href="Game.dc.html" style="display:inline-block;background:#7BD88F;color:#08130B;text-decoration:none;font-weight:500;padding:13px 22px;border-radius:12px">Test it in the game</a>
+</section>
+
+<section style="padding-bottom:64px">
+<h2 style="font-size:20px;letter-spacing:-0.01em;font-weight:600;margin:0 0 16px">Sources</h2>
+<ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.8;color:#9BA1AE;columns:3 220px;column-gap:40px">
+<li>Carvalho, 2025</li><li>CDC, 2024; 2026</li><li>García et al., 2019</li><li>Grisi et al., 2014</li><li>Hussein et al., 2019</li><li>Klafke et al., 2024</li><li>Narladkar, 2018</li><li>Oliveira et al., 2017</li><li>Rodríguez et al., 1995</li><li>USDA APHIS, n.d.</li><li>Verdú et al., 2018</li><li>Williams et al., 2005</li><li>WHO, 2024</li><li>World Population Review, 2026</li>
+</ul>
+<p style="margin:16px 0 0;font-family:'Geist Mono', monospace;font-size:12px;color:#FBBF24">[ADD FULL APA ENTRIES WITH LINKS FROM OUR PAPER]</p>
+</section>
+
+<footer style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:28px 0 48px;box-shadow:0 -1px 0 rgba(255,255,255,0.06);font-size:14px;color:#9BA1AE">
+<span>Made by Eduardo &amp; Martin · Avenues São Paulo · 2026</span>
+<a class="nav-link" href="Game.dc.html" style="color:#9BA1AE;text-decoration:none;padding:10px 0">Play again</a>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
