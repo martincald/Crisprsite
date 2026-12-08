@@ -6,3 +6,4 @@ dist
 .claude/
 reference/docs/
 *.tsbuildinfo
+dist-single
