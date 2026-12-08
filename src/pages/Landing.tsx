@@ -38,7 +38,6 @@ export default function Landing() {
   useEffect(() => {
     heroPlayed = true;
   }, []);
-  const mouth = useIdleChomp();
 
   return (
     <div className="landing">
@@ -97,7 +96,7 @@ export default function Landing() {
               <span className="preview__logo">MOO-MAN</span>
             </div>
             <div className="preview__stage">
-              <Cow size={120} mouth={mouth} className="preview__cow" title="Moo-Man the cow" />
+              <ChompingCow />
               <span className="dot" />
               <span className="dot" />
               <span className="preview__strand">
@@ -281,6 +280,12 @@ export default function Landing() {
       </main>
     </div>
   );
+}
+
+/** Its own component so the 70ms chomp frames only re-render the cow. */
+function ChompingCow() {
+  const mouth = useIdleChomp();
+  return <Cow size={120} mouth={mouth} className="preview__cow" title="Moo-Man the cow" />;
 }
 
 function PathCard({

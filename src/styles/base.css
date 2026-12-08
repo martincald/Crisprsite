@@ -122,6 +122,11 @@ svg {
   transform: scale(0.97);
 }
 
+/* Keyboard-triggered presses don't animate. */
+.press:focus-visible:active {
+  transform: none;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
